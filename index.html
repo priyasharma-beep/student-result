@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: #fff;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            width: 260px;
+            margin-bottom: 25px;
+        }
+
+        .login-box h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 16px;
+            margin: 14px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 16px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .login-box button:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <!-- ADYPU LOGO -->
+    <img src="C:\Users\Priya Sharma\OneDrive\Pictures\Screenshots\Screenshot 2025-09-04 210505.png"
+         alt="ADYPU University Logo"
+         class="logo">
+
+    <h2>Student Result Login</h2>
+
+    <input type="text" id="enroll" placeholder="Enrollment Number">
+    <input type="text" id="mother" placeholder="Mother's Name">
+
+    <button onclick="login()">Login</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    function login() {
+        const enroll = document.getElementById("enroll").value.trim();
+        const mother = document.getElementById("mother").value.trim().toLowerCase();
+        const message = document.getElementById("message");
+
+        const validEnroll = "2110690114";
+        const validMother = "kalpana";
+
+        if (enroll === validEnroll && mother === validMother) {
+            message.textContent = "Login Successful ✅";
+            message.className = "success";
+        } else {
+            message.textContent = "Login Failed ❌ Invalid Details";
+            message.className = "error";
+        }
+    }
+</script>
+
+</body>
+</html>
